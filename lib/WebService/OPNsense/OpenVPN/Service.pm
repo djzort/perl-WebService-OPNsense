@@ -5,6 +5,7 @@ use strictures 2;
 
 package WebService::OPNsense::OpenVPN::Service;
 
+use Carp qw( croak );
 use Moo;
 use namespace::clean;
 
@@ -40,22 +41,36 @@ sub reconfigure {
     return $self->client->post($uri);
 }
 
+sub restart_service {
+    my ( $self, $id ) = @_;
+    _require_id( 'restart_service', $id );
+    my $uri = $self->_path( 'restartService/{id}', id => $id );
+
+    return $self->client->post($uri);
+}
+
 sub start_service {
-    my ($self) = @_;
-    my $uri = $self->_path('start');
+    my ( $self, $id ) = @_;
+    _require_id( 'start_service', $id );
+    my $uri = $self->_path( 'startService/{id}', id => $id );
+
     return $self->client->post($uri);
 }
 
 sub stop_service {
-    my ($self) = @_;
-    my $uri = $self->_path('stop');
+    my ( $self, $id ) = @_;
+    _require_id( 'stop_service', $id );
+    my $uri = $self->_path( 'stopService/{id}', id => $id );
+
     return $self->client->post($uri);
 }
 
-sub restart_service {
-    my ($self) = @_;
-    my $uri = $self->_path('restart');
-    return $self->client->post($uri);
+sub _require_id {
+    my ( $method, $id ) = @_;
+    if ( !defined $id || !length $id ) {
+        croak "$method requires the id parameter";
+    }
+    return;
 }
 
 1;
@@ -72,7 +87,7 @@ __END__
     my $sessions = $service->search_sessions(current => 1);
 
     # Manage service
-    $service->restart_service;
+    $service->restart_service($id);
     $service->reconfigure;
 
 =head1 DESCRIPTION
@@ -106,23 +121,23 @@ Kills an active VPN session.
 
 Reconfigures the OpenVPN service.
 
+=head2 restart_service
+
+    my $result = $service->restart_service($id);
+
+Restarts one OpenVPN instance.  Throws if C<$id> is missing.
+
 =head2 start_service
 
-    my $result = $service->start_service;
+    my $result = $service->start_service($id);
 
-Starts the OpenVPN service.
+Starts one OpenVPN instance.  Throws if C<$id> is missing.
 
 =head2 stop_service
 
-    my $result = $service->stop_service;
+    my $result = $service->stop_service($id);
 
-Stops the OpenVPN service.
-
-=head2 restart_service
-
-    my $result = $service->restart_service;
-
-Restarts the OpenVPN service.
+Stops one OpenVPN instance.  Throws if C<$id> is missing.
 
 =head2 client
 
