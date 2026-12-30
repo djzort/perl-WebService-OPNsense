@@ -5,6 +5,7 @@ use strictures 2;
 
 package WebService::OPNsense::OpenVPN::Export;
 
+use Carp qw( croak );
 use Moo;
 use namespace::clean;
 
@@ -39,25 +40,49 @@ sub accounts {
     );
 }
 
-sub validate_presets {
-    my ( $self, $presets_data ) = @_;
-    my $uri = $self->_path('validatePresets');
+sub download {
+    my ( $self, $vpnid, $certref, $download_data ) = @_;
+    _require_vpnid( 'download', $vpnid );
+    my $uri = $self->_path(
+        'download/{vpnid}{/certref}',
+        certref => $certref,
+        vpnid   => $vpnid,
+    );
 
-    return $self->client->post( $uri, $presets_data );
+    return $self->client->post(
+        $uri,
+        $download_data,
+    );
 }
 
 sub store_presets {
-    my ( $self, $presets_data ) = @_;
-    my $uri = $self->_path('storePresets');
+    my ( $self, $vpnid, $presets_data ) = @_;
+    _require_vpnid( 'store_presets', $vpnid );
+    my $uri = $self->_path( 'storePresets/{vpnid}', vpnid => $vpnid );
 
-    return $self->client->post( $uri, $presets_data );
+    return $self->client->post(
+        $uri,
+        $presets_data,
+    );
 }
 
-sub download {
-    my ( $self, $download_data ) = @_;
-    my $uri = $self->_path('download');
+sub validate_presets {
+    my ( $self, $vpnid, $presets_data ) = @_;
+    _require_vpnid( 'validate_presets', $vpnid );
+    my $uri = $self->_path( 'validatePresets/{vpnid}', vpnid => $vpnid );
 
-    return $self->client->post( $uri, $download_data );
+    return $self->client->post(
+        $uri,
+        $presets_data,
+    );
+}
+
+sub _require_vpnid {
+    my ( $method, $vpnid ) = @_;
+    if ( !defined $vpnid || !length $vpnid ) {
+        croak "$method requires the vpnid parameter";
+    }
+    return;
 }
 
 1;
@@ -72,7 +97,8 @@ __END__
 
     my $providers = $export->providers;
     my $templates = $export->templates;
-    my $accounts  = $export->accounts($vpnid);
+    my $accounts = $export->accounts($vpnid);
+    my $config   = $export->download($vpnid);
 
 =head1 DESCRIPTION
 
@@ -100,23 +126,28 @@ Returns a list of available export templates.
 
 Returns accounts for export.  Optionally filter by VPN instance ID.
 
-=head2 validate_presets
+=head2 download
 
-    my $result = $export->validate_presets($presets_data);
+    my $data = $export->download($vpnid);
+    my $data = $export->download( $vpnid, $certref, $download_data );
 
-Validates export presets.
+Downloads an OpenVPN client configuration.  C<$certref> is optional.
+The API reads the body key C<openvpn_export> when C<$download_data>
+contains it.  Throws if C<$vpnid> is missing.
 
 =head2 store_presets
 
-    my $result = $export->store_presets($presets_data);
+    my $result = $export->store_presets( $vpnid, $presets_data );
 
-Stores export presets for later use.
+Stores export presets for one VPN instance.  The API reads the body
+key C<openvpn_export>.  Throws if C<$vpnid> is missing.
 
-=head2 download
+=head2 validate_presets
 
-    my $data = $export->download($download_data);
+    my $result = $export->validate_presets( $vpnid, $presets_data );
 
-Downloads an OpenVPN client configuration package.
+Validates export presets for one VPN instance.  The API reads the body
+key C<openvpn_export>.  Throws if C<$vpnid> is missing.
 
 =head2 client
 
