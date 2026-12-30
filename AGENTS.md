@@ -57,7 +57,7 @@ lib/
       Routes.pm             # Static routes CRUD
       Interfaces.pm         # Interface overview/get/settings
       Kea/
-        Dhcpv4.pm, Dhcpv6.pm, Leases.pm, Ddns.pm, CtrlAgent.pm, Service.pm
+        Dhcpv4.pm, Dhcpv6.pm, Leases.pm, Ddns.pm, Service.pm
       Dnsmasq/
         Settings.pm, Leases.pm, Service.pm
       OpenVPN/

@@ -75,7 +75,6 @@ subtest 'all modules compile cleanly' => sub {
 
     load_ok( 'WebService::OPNsense::Interfaces' );
 
-    load_ok( 'WebService::OPNsense::Kea::CtrlAgent' );
     load_ok( 'WebService::OPNsense::Kea::Ddns' );
     load_ok( 'WebService::OPNsense::Kea::Dhcpv4' );
     load_ok( 'WebService::OPNsense::Kea::Dhcpv6' );

@@ -523,15 +523,6 @@ has 'kea_ddns' => (
     },
 );
 
-has 'kea_ctrl_agent' => (
-    is      => 'ro',
-    lazy    => 1,
-    builder => sub {
-        my ($self) = @_;
-        return $self->_build_opn_object('WebService::OPNsense::Kea::CtrlAgent');
-    },
-);
-
 has 'kea_service' => (
     is      => 'ro',
     lazy    => 1,
@@ -874,10 +865,6 @@ Lazy accessor returning a L<WebService::OPNsense::Kea::Leases> instance.
 =head2 C<kea_ddns>
 
 Lazy accessor returning a L<WebService::OPNsense::Kea::Ddns> instance.
-
-=head2 C<kea_ctrl_agent>
-
-Lazy accessor returning a L<WebService::OPNsense::Kea::CtrlAgent> instance.
 
 =head2 C<kea_service>
 
