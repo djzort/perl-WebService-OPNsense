@@ -38,11 +38,6 @@ has '+mode' => (
     default => 'v2',
 );
 
-has '+content_type' => (
-    is      => 'ro',
-    default => $EMPTY_STR,
-);
-
 has username => (
     is       => 'ro',
     required => 1,
@@ -917,9 +912,9 @@ Lazy accessor returning a L<WebService::OPNsense::Unbound::Service> instance.
 
 =head2 C<content_type>
 
-HTTP Content-Type header value.  Defaults to empty string to avoid sending
-C<application/json> on GET requests (which OPNsense rejects with 400
-"Invalid JSON syntax").
+HTTP Content-Type for request bodies.  The default is C<application/json>,
+so a POST hash is encoded as a JSON object.  GET sends no content type
+and an empty body.
 
 =head2 C<interfaces>
 
