@@ -20,14 +20,8 @@ sub add_rule {
 }
 
 sub apply {
-    my ( $self, $rollback_revision ) = @_;
-    my $path = $self->_path( 'apply{/rollback_revision}', rollback_revision => $rollback_revision );
-    return $self->client->post($path);
-}
-
-sub cancel_rollback {
-    my ( $self, $revision ) = @_;
-    my $uri = $self->_path( 'cancelRollback/{revision}', revision => $revision );
+    my ($self) = @_;
+    my $uri = $self->_path('apply');
 
     return $self->client->post($uri);
 }
@@ -84,20 +78,6 @@ sub move_rule_before {
         'moveRuleBefore/{selected_uuid}/{target_uuid}', selected_uuid => $selected_uuid,
         target_uuid => $target_uuid
     );
-
-    return $self->client->post($uri);
-}
-
-sub revert {
-    my ( $self, $revision ) = @_;
-    my $uri = $self->_path( 'revert/{revision}', revision => $revision );
-
-    return $self->client->post($uri);
-}
-
-sub savepoint {
-    my ($self) = @_;
-    my $uri = $self->_path('savepoint');
 
     return $self->client->post($uri);
 }
@@ -173,15 +153,8 @@ Creates NAT rule.
 =head2 apply
 
     my $result = $ctrl->apply;
-    my $result = $ctrl->apply( $rollback_revision );
 
-Applies pending NAT rule changes.  Optionally specify a rollback revision.
-
-=head2 cancel_rollback
-
-    my $result = $ctrl->cancel_rollback( $revision );
-
-Cancels a pending rollback by revision number.
+Applies pending NAT rule changes.
 
 =head2 del_rule
 
@@ -225,18 +198,6 @@ Returns selectable port options for rule creation.
 
 Moves a NAT rule before another rule in the rule order.  Throws if either
 C<$selected_uuid> or C<$target_uuid> is not a valid UUID.
-
-=head2 revert
-
-    my $result = $ctrl->revert( $revision );
-
-Reverts to a previous configuration revision.
-
-=head2 savepoint
-
-    my $result = $ctrl->savepoint;
-
-Creates a configuration savepoint for rollback.
 
 =head2 search_rule
 

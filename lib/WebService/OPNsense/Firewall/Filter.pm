@@ -294,21 +294,8 @@ Enables or disables a rule.
 =head2 apply
 
     my $result = $filter->apply;
-    my $result = $filter->apply($rollback_revision);
 
-Applies pending changes.  Optionally specify a rollback revision.
-
-=head2 savepoint
-
-    my $result = $filter->savepoint;
-
-Creates a configuration savepoint for rollback.
-
-=head2 cancel_rollback
-
-    my $result = $filter->cancel_rollback($revision);
-
-Cancels a pending rollback.
+Applies pending changes.
 
 =head2 move_rule_before
 
@@ -357,12 +344,6 @@ Returns selectable network options for rule creation.
     my $options = $filter->list_port_select_options;
 
 Returns selectable port options for rule creation.
-
-=head2 revert
-
-    my $result = $filter->revert( $revision );
-
-Reverts to a previous configuration revision.
 
 =head2 get
 

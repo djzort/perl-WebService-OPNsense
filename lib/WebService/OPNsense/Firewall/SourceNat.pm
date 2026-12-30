@@ -127,33 +127,14 @@ Toggles the log flag for a rule.  Throws if C<$uuid> is not a valid UUID.
 =head2 apply
 
     my $result = $ctrl->apply;
-    my $result = $ctrl->apply( $rollback_revision );
 
 Applies pending changes.
-
-=head2 savepoint
-
-    my $result = $ctrl->savepoint;
-
-Creates a configuration savepoint for rollback.
-
-=head2 cancel_rollback
-
-    my $result = $ctrl->cancel_rollback( $revision );
-
-Cancels a pending rollback.
 
 =head2 move_rule_before
 
     my $result = $ctrl->move_rule_before( $selected_uuid, $target_uuid );
 
 Moves a rule before another rule.  Throws if either UUID is invalid.
-
-=head2 revert
-
-    my $result = $ctrl->revert( $revision );
-
-Reverts to a previous configuration revision.
 
 =head2 get
 
