@@ -289,6 +289,15 @@ has 'captive_portal_service' => (
     },
 );
 
+has 'captive_portal_template' => (
+    is      => 'ro',
+    lazy    => 1,
+    builder => sub {
+        my ($self) = @_;
+        return $self->_build_opn_object('WebService::OPNsense::CaptivePortal::Template');
+    },
+);
+
 has 'cron_settings' => (
     is      => 'ro',
     lazy    => 1,
@@ -745,6 +754,10 @@ Lazy accessor returning a L<WebService::OPNsense::CaptivePortal::Voucher> instan
 =head2 C<captive_portal_service>
 
 Lazy accessor returning a L<WebService::OPNsense::CaptivePortal::Service> instance.
+
+=head2 C<captive_portal_template>
+
+Lazy accessor returning a L<WebService::OPNsense::CaptivePortal::Template> instance.
 
 =head2 C<cron_settings>
 

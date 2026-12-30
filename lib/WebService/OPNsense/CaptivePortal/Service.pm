@@ -6,7 +6,6 @@ use strictures 2;
 package WebService::OPNsense::CaptivePortal::Service;
 
 use Moo;
-use WebService::OPNsense::Normalize qw( validate_uuid );
 use namespace::clean;
 
 has client => ( is => 'ro', required => 1 );
@@ -16,39 +15,6 @@ sub _api_path {
 }
 
 with 'WebService::OPNsense::Role::Service';
-
-sub del_template {
-    my ( $self, $uuid ) = @_;
-    validate_uuid($uuid);
-    my $uri = $self->_path( 'del_template/{uuid}', uuid => $uuid );
-
-    return $self->client->post($uri);
-}
-
-sub get_template {
-    my ( $self, $uuid ) = @_;
-    validate_uuid($uuid);
-    my $uri = $self->_path( 'get_template/{uuid}', uuid => $uuid );
-
-    return $self->client->get($uri);
-}
-
-sub save_template {
-    my ( $self, $uuid, $template_data ) = @_;
-    validate_uuid($uuid);
-    my $uri = $self->_path( 'save_template/{uuid}', uuid => $uuid );
-
-    return $self->client->post(
-        $uri, $template_data,
-    );
-}
-
-sub search_templates {
-    my ( $self, %params ) = @_;
-    my $uri = $self->_path('search_templates');
-
-    return $self->client->get( $uri, \%params );
-}
 
 1;
 
@@ -64,8 +30,7 @@ __END__
 
 =head1 DESCRIPTION
 
-Controls the captive portal service and manages
-templates.
+Controls the captive portal service.
 
 =head1 METHODS
 
@@ -98,30 +63,6 @@ Restarts the captive portal service.
     my $result = $cp_service->reconfigure;
 
 Reconfigures the captive portal service.
-
-=head2 del_template
-
-    my $result = $cp_service->del_template($uuid);
-
-Deletes a template by UUID.
-
-=head2 get_template
-
-    my $template = $cp_service->get_template($uuid);
-
-Returns a single template by UUID.
-
-=head2 save_template
-
-    my $result = $cp_service->save_template($uuid, $template_data);
-
-Updates a template.
-
-=head2 search_templates
-
-    my $templates = $cp_service->search_templates(%params);
-
-Searches for captive portal templates.
 
 =head2 client
 

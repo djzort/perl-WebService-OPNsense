@@ -22,6 +22,7 @@ subtest 'all modules compile cleanly' => sub {
     load_ok( 'WebService::OPNsense::CaptivePortal::Service' );
     load_ok( 'WebService::OPNsense::CaptivePortal::Session' );
     load_ok( 'WebService::OPNsense::CaptivePortal::Settings' );
+    load_ok( 'WebService::OPNsense::CaptivePortal::Template' );
     load_ok( 'WebService::OPNsense::CaptivePortal::Voucher' );
 
     load_ok( 'WebService::OPNsense::Constants' );
