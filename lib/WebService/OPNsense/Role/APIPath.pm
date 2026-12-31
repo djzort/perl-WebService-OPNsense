@@ -37,6 +37,7 @@ L<WebService::OPNsense::Role::Service>,
 L<WebService::OPNsense::Role::Settings>,
 L<WebService::OPNsense::Firewall::Role::NAT>,
 L<WebService::OPNsense::Backup>,
+L<WebService::OPNsense::HASync>,
 L<WebService::OPNsense::IPsec::Tunnel>,
 L<WebService::OPNsense::OpenVPN::Export>, and
 L<WebService::OPNsense::Routes>.
@@ -78,6 +79,7 @@ L<WebService::OPNsense::Role::Service>,
 L<WebService::OPNsense::Role::Settings>,
 L<WebService::OPNsense::Firewall::Role::NAT>,
 L<WebService::OPNsense::Backup>,
+L<WebService::OPNsense::HASync>,
 L<WebService::OPNsense::IPsec::Tunnel>,
 L<WebService::OPNsense::OpenVPN::Export>,
 L<WebService::OPNsense::Routes>
