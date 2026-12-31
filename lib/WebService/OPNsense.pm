@@ -505,12 +505,21 @@ has 'kea_dhcpv6' => (
     },
 );
 
-has 'kea_leases' => (
+has 'kea_leases4' => (
     is      => 'ro',
     lazy    => 1,
     builder => sub {
         my ($self) = @_;
-        return $self->_build_opn_object('WebService::OPNsense::Kea::Leases');
+        return $self->_build_opn_object('WebService::OPNsense::Kea::Leases4');
+    },
+);
+
+has 'kea_leases6' => (
+    is      => 'ro',
+    lazy    => 1,
+    builder => sub {
+        my ($self) = @_;
+        return $self->_build_opn_object('WebService::OPNsense::Kea::Leases6');
     },
 );
 
@@ -858,9 +867,13 @@ Lazy accessor returning a L<WebService::OPNsense::Kea::Dhcpv4> instance.
 
 Lazy accessor returning a L<WebService::OPNsense::Kea::Dhcpv6> instance.
 
-=head2 C<kea_leases>
+=head2 C<kea_leases4>
 
-Lazy accessor returning a L<WebService::OPNsense::Kea::Leases> instance.
+Lazy accessor returning a L<WebService::OPNsense::Kea::Leases4> instance.
+
+=head2 C<kea_leases6>
+
+Lazy accessor returning a L<WebService::OPNsense::Kea::Leases6> instance.
 
 =head2 C<kea_ddns>
 
