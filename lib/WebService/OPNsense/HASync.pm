@@ -5,10 +5,17 @@ use strictures 2;
 
 package WebService::OPNsense::HASync;
 
+use Carp qw( croak );
 use Moo;
 use namespace::clean;
 
 has client => ( is => 'ro', required => 1 );
+
+sub _api_path {
+    return '/api/core/hasync_status';
+}
+
+with 'WebService::OPNsense::Role::APIPath';
 
 sub get {
     my ($self) = @_;
@@ -35,31 +42,47 @@ sub services {
     return $self->client->get('/api/core/hasync_status/services');
 }
 
-sub remote_service {
-    my ( $self, $action, $service, $service_id ) = @_;
-    return $self->client->get(
-        "/api/core/hasync_status/remoteService/$action/$service/$service_id",
-    );
-}
-
 sub start {
-    my ($self) = @_;
-    return $self->client->post('/api/core/hasync_status/start');
+    my ( $self, $service, $service_id ) = @_;
+    my $uri = $self->_remote_action( 'start', $service, $service_id );
+
+    return $self->client->post($uri);
 }
 
 sub stop {
-    my ($self) = @_;
-    return $self->client->post('/api/core/hasync_status/stop');
+    my ( $self, $service, $service_id ) = @_;
+    my $uri = $self->_remote_action( 'stop', $service, $service_id );
+
+    return $self->client->post($uri);
 }
 
 sub restart {
-    my ($self) = @_;
-    return $self->client->post('/api/core/hasync_status/restart');
+    my ( $self, $service, $service_id ) = @_;
+    my $uri = $self->_remote_action( 'restart', $service, $service_id );
+
+    return $self->client->post($uri);
 }
 
 sub restart_all {
-    my ($self) = @_;
-    return $self->client->post('/api/core/hasync_status/restartAll');
+    my ( $self, $service, $service_id ) = @_;
+    my $uri = $self->_remote_action( 'restartAll', $service, $service_id );
+
+    return $self->client->post($uri);
+}
+
+sub _remote_action {
+    my ( $self, $action, $service, $service_id ) = @_;
+    $service    = undef if !defined $service    || !length $service;
+    $service_id = undef if !defined $service_id || !length $service_id;
+    if ( defined $service_id && !defined $service ) {
+        croak 'service_id requires service';
+    }
+    return $self->_path(
+        '{action}{/service}{/service_id}',
+        action     => $action,
+        service    => $service,
+        service_id => $service_id,
+    );
 }
 
 1;
@@ -73,6 +96,8 @@ __END__
     my $ha = $opn->hasync;
 
     my $settings = $ha->get;
+
+    $ha->start('openvpn', 'server-1');
 
 =head1 DESCRIPTION
 
@@ -110,35 +135,37 @@ Returns the HA sync version.
 
 Lists HA sync services.
 
-=head2 remote_service
-
-    my $result = $ha->remote_service($action, $service, $service_id);
-
-Performs an action on a remote HA service.
-
 =head2 start
 
     my $result = $ha->start;
+    my $result = $ha->start($service, $service_id);
 
-Starts HA sync.
+Starts HA sync on the remote node.  C<$service> and C<$service_id> are
+optional.  C<$service_id> requires C<$service>.
 
 =head2 stop
 
     my $result = $ha->stop;
+    my $result = $ha->stop($service, $service_id);
 
-Stops HA sync.
+Stops HA sync on the remote node.  C<$service> and C<$service_id> are
+optional.  C<$service_id> requires C<$service>.
 
 =head2 restart
 
     my $result = $ha->restart;
+    my $result = $ha->restart($service, $service_id);
 
-Restarts HA sync.
+Restarts HA sync on the remote node.  C<$service> and C<$service_id> are
+optional.  C<$service_id> requires C<$service>.
 
 =head2 restart_all
 
     my $result = $ha->restart_all;
+    my $result = $ha->restart_all($service, $service_id);
 
-Restarts all HA sync services.
+Restarts all HA sync services on the remote node.  C<$service> and
+C<$service_id> are optional.  C<$service_id> requires C<$service>.
 
 =head2 client
 
@@ -148,6 +175,7 @@ Returns the underlying HTTP client object used for API requests.
 
 =head1 SEE ALSO
 
-L<WebService::OPNsense>
+L<WebService::OPNsense>,
+L<WebService::OPNsense::Role::APIPath>
 
 =cut
