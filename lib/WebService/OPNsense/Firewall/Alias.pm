@@ -16,6 +16,7 @@ sub _api_path {
 }
 
 with 'WebService::OPNsense::Role::ItemCrud';
+with 'WebService::OPNsense::Role::ItemToggle';
 
 sub reconfigure {
     my ($self) = @_;
@@ -139,6 +140,8 @@ Manages firewall aliases.
 
     my $result = $alias->toggle_item($uuid, $enabled);
 
+Enables or disables an alias.  Throws if C<$uuid> is not a valid UUID.
+
 =head2 reconfigure
 
     my $result = $alias->reconfigure;
@@ -252,7 +255,8 @@ Use them when setting the C<type> field in an alias.
 
 =head1 SEE ALSO
 
-L<WebService::OPNsense::Role::ItemCrud>
+L<WebService::OPNsense::Role::ItemCrud>,
+L<WebService::OPNsense::Role::ItemToggle>
 
 =head1 PROVIDED METHODS
 

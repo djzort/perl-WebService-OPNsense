@@ -49,16 +49,6 @@ sub set_item {
     return $self->client->post( $uri, $item_data );
 }
 
-sub toggle_item {
-    my ( $self, $uuid, $enabled ) = @_;
-    validate_uuid($uuid);
-    my $uri = $self->_path( 'toggleItem/{uuid}{/enabled}', uuid => $uuid, enabled => $enabled );
-
-    return $self->client->post(
-        $uri,
-    );
-}
-
 1;
 
 __END__
@@ -68,8 +58,8 @@ __END__
 =head1 DESCRIPTION
 
 Provides shared item CRUD methods (search_item, get_item, add_item, set_item,
-del_item, toggle_item).  All methods in this section are called on the
-consuming object, not on the role directly.
+del_item).  All methods in this section are called on the consuming object,
+not on the role directly.
 
 This role is consumed by L<WebService::OPNsense::IPsec::KeyPairs>,
 L<WebService::OPNsense::IPsec::PreSharedKeys>,
@@ -107,12 +97,6 @@ Updates item.  Throws if C<$uuid> is not a valid UUID.
     my $result = $ctrl->del_item( $uuid );
 
 Deletes an item by UUID.  Throws if C<$uuid> is not a valid UUID.
-
-=head2 toggle_item
-
-    my $result = $ctrl->toggle_item( $uuid, $enabled );
-
-Enables or disables an item.  Throws if C<$uuid> is not a valid UUID.
 
 =head2 client
 

@@ -33,6 +33,7 @@ L<WebService::Client> role.
 
 This role is consumed by L<WebService::OPNsense::Role::Crud>,
 L<WebService::OPNsense::Role::ItemCrud>,
+L<WebService::OPNsense::Role::ItemToggle>,
 L<WebService::OPNsense::Role::Service>,
 L<WebService::OPNsense::Role::Settings>,
 L<WebService::OPNsense::Firewall::Role::NAT>,
@@ -75,6 +76,7 @@ any template variables via L<URI::Template>.
 
 L<WebService::OPNsense::Role::Crud>,
 L<WebService::OPNsense::Role::ItemCrud>,
+L<WebService::OPNsense::Role::ItemToggle>,
 L<WebService::OPNsense::Role::Service>,
 L<WebService::OPNsense::Role::Settings>,
 L<WebService::OPNsense::Firewall::Role::NAT>,

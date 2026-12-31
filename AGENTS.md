@@ -77,7 +77,8 @@ lib/
       Cron/
         Settings.pm, Service.pm
       Role/
-        APIPath.pm, Crud.pm, ItemCrud.pm, KeaItemCrud.pm, Service.pm, Settings.pm
+        APIPath.pm, Crud.pm, ItemCrud.pm, ItemToggle.pm, KeaItemCrud.pm, Service.pm,
+        Settings.pm
       Firewall/
         Role/
           NAT.pm
@@ -253,9 +254,9 @@ These principles drive the codebase and could apply to any Perl project:
 ## Design Decisions
 
 - **Role hierarchy**: `Role::APIPath` is the base role providing `_path($endpoint, %vars)`
-  via `URI::Template`. All other shared roles (`Crud`, `ItemCrud`, `KeaItemCrud`,
-  `Service`, `Settings`, `Firewall::Role::NAT`) consume it. Consumers compose via
-  `with` and never implement `_path` themselves.
+  via `URI::Template`. All other shared roles (`Crud`, `ItemCrud`, `ItemToggle`,
+  `KeaItemCrud`, `Service`, `Settings`, `Firewall::Role::NAT`) consume it. Consumers
+  compose via `with` and never implement `_path` themselves.
 - **namespace::clean ordering**: Place `use namespace::clean` before `with` and
   before `sub` declarations so user-defined subs survive the snapshot. Exception:
   `WebService::OPNsense.pm` places `with 'WebService::Client'` first because

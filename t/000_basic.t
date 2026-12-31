@@ -45,6 +45,7 @@ subtest 'all modules compile cleanly' => sub {
     load_ok( 'WebService::OPNsense::Firewall::Role::NAT' );
     load_ok( 'WebService::OPNsense::Role::Crud' );
     load_ok( 'WebService::OPNsense::Role::ItemCrud' );
+    load_ok( 'WebService::OPNsense::Role::ItemToggle' );
     load_ok( 'WebService::OPNsense::Role::APIPath' );
     load_ok( 'WebService::OPNsense::Role::KeaItemCrud' );
     load_ok( 'WebService::OPNsense::Role::Service' );

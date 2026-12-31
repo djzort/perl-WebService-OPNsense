@@ -68,12 +68,6 @@ Updates a pre-shared key.  Throws if C<$uuid> is not a valid UUID.
 
 Deletes a pre-shared key by UUID.  Throws if C<$uuid> is not a valid UUID.
 
-=head2 toggle_item
-
-    my $result = $ctrl->toggle_item( $uuid, $enabled );
-
-Enables or disables a pre-shared key.  Throws if C<$uuid> is not a valid UUID.
-
 =head2 get_settings
 
     my $config = $ctrl->get_settings;
