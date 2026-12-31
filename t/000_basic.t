@@ -78,7 +78,8 @@ subtest 'all modules compile cleanly' => sub {
     load_ok( 'WebService::OPNsense::Kea::Ddns' );
     load_ok( 'WebService::OPNsense::Kea::Dhcpv4' );
     load_ok( 'WebService::OPNsense::Kea::Dhcpv6' );
-    load_ok( 'WebService::OPNsense::Kea::Leases' );
+    load_ok( 'WebService::OPNsense::Kea::Leases4' );
+    load_ok( 'WebService::OPNsense::Kea::Leases6' );
     load_ok( 'WebService::OPNsense::Kea::Service' );
 
     load_ok( 'WebService::OPNsense::Normalize' );
